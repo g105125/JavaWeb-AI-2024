@@ -1,0 +1,14 @@
+package org.example.tlias.mapper;
+
+
+import org.apache.ibatis.annotations.Mapper;
+import org.example.tlias.pojo.Emp;
+import org.example.tlias.pojo.EmpQueryParam;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Mapper
+public interface EmpMapper {
+    List<Emp> list(EmpQueryParam param);
+}

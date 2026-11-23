@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须对应Java Mapper接口全类名 -->
+<mapper namespace="org.example.tlias.mapper.EmpMapper">
+
+    <select id="count" resultType="java.lang.Integer">
+        SELECT count(*) FROM emp;
+    </select>
+    <select id="list" resultType="org.example.tlias.pojo.Emp">
+        SELECT emp.*,dept.name as deptName
+        FROM emp JOIN dept ON dept.id=emp.dept_id
+        <where>
+            <if test="name!=null and name!=''">
+                emp.name LIKE CONCAT('%',#{name},'%')
+            </if>
+            <if test="gender!=null">
+                AND gender=#{gender}
+            </if>
+            <if test="begin!=null and end!=null">
+                AND entry_date between #{begin} and #{end}
+            </if>
+        </where>
+        ORDER BY emp.update_time DESC
+    </select>
+</mapper>
