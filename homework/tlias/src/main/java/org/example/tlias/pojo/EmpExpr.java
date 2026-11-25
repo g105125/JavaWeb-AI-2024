@@ -1,7 +1,10 @@
 package org.example.tlias.pojo;
 
+import lombok.Data;
+
 import java.time.LocalDate;
 
+@Data
 public class EmpExpr {
     private Integer id; //ID
     private Integer empId; //员工ID

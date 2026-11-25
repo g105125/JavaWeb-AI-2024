@@ -2,21 +2,23 @@ package org.example.tlias.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import org.example.tlias.mapper.EmpExprMapper;
 import org.example.tlias.mapper.EmpMapper;
-import org.example.tlias.pojo.Emp;
-import org.example.tlias.pojo.EmpQueryParam;
-import org.example.tlias.pojo.PageResult;
-import org.example.tlias.pojo.Result;
+import org.example.tlias.pojo.*;
 import org.example.tlias.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class EmpServiceImpl implements EmpService {
     @Autowired
     EmpMapper empmapper;
+    @Autowired
+    EmpExprMapper empexprmapper;
     @Override
     public PageResult<Emp> page(EmpQueryParam param) {
         PageResult<Emp>pageresult=new PageResult<>();
@@ -25,5 +27,20 @@ public class EmpServiceImpl implements EmpService {
         pageresult.setTotal(page.getTotal());
         pageresult.setRows(page.getResult());
         return pageresult;
+    }
+
+    @Override
+    public void add(Emp emp) {
+        emp.setCreateTime(LocalDateTime.now());
+        emp.setUpdateTime(emp.getCreateTime());
+        empmapper.insert(emp);
+
+        List<EmpExpr>exprList=emp.getExprList();
+        if(!(exprList ==null) &&!exprList.isEmpty()){
+            exprList.forEach(expr->{
+                expr.setEmpId(emp.getId());
+            });
+        }
+        empexprmapper.insertBatch(exprList);
     }
 }

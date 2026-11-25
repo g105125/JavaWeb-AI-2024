@@ -4,6 +4,10 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <!-- namespace 必须对应Java Mapper接口全类名 -->
 <mapper namespace="org.example.tlias.mapper.EmpMapper">
+    <insert id="insert" useGeneratedKeys = "true" keyProperty = "id">
+        INSERT INTO emp(username, password, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time)
+        VALUES(#{username},#{password},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})
+    </insert>
 
     <select id="count" resultType="java.lang.Integer">
         SELECT count(*) FROM emp;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须对应Java Mapper接口全类名 -->
+<mapper namespace="org.example.tlias.mapper.EmpExprMapper">
+
+    <insert id="insertBatch">
+        INSERT INTO emp_expr(emp_id, begin, end, company, job)
+        <foreach collection="exprList" item="expr" open="VALUES" separator="," close=";">
+            (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+        </foreach>
+    </insert>
+</mapper>
