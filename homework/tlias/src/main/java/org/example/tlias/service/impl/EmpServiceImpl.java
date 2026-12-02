@@ -5,9 +5,11 @@ import com.github.pagehelper.PageHelper;
 import org.example.tlias.mapper.EmpExprMapper;
 import org.example.tlias.mapper.EmpMapper;
 import org.example.tlias.pojo.*;
+import org.example.tlias.service.EmpLogService;
 import org.example.tlias.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -19,6 +21,8 @@ public class EmpServiceImpl implements EmpService {
     EmpMapper empmapper;
     @Autowired
     EmpExprMapper empexprmapper;
+    @Autowired
+    EmpLogService emplogservice;
     @Override
     public PageResult<Emp> page(EmpQueryParam param) {
         PageResult<Emp>pageresult=new PageResult<>();
@@ -29,18 +33,26 @@ public class EmpServiceImpl implements EmpService {
         return pageresult;
     }
 
+
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void add(Emp emp) {
-        emp.setCreateTime(LocalDateTime.now());
-        emp.setUpdateTime(emp.getCreateTime());
-        empmapper.insert(emp);
+        try {
+            emp.setCreateTime(LocalDateTime.now());
+            emp.setUpdateTime(emp.getCreateTime());
+            empmapper.insert(emp);
 
-        List<EmpExpr>exprList=emp.getExprList();
-        if(!(exprList ==null) &&!exprList.isEmpty()){
-            exprList.forEach(expr->{
-                expr.setEmpId(emp.getId());
-            });
+            List<EmpExpr>exprList=emp.getExprList();
+
+            if(!(exprList ==null) &&!exprList.isEmpty()){
+                exprList.forEach(expr->{
+                    expr.setEmpId(emp.getId());
+                });
+            }
+            empexprmapper.insertBatch(exprList);
+        } finally {
+            EmpLog empLog = new EmpLog(null, LocalDateTime.now(), emp.toString());
+            emplogservice.insertLog(empLog);
         }
-        empexprmapper.insertBatch(exprList);
     }
 }
