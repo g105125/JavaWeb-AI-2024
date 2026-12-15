@@ -13,4 +13,6 @@ import java.util.List;
 public interface EmpMapper {
     List<Emp> list(EmpQueryParam param);
     void insert(Emp emp);
+
+    List<Emp> findAll();
 }

@@ -29,4 +29,9 @@ public class EmpController {
         log.info("添加新员工{}",emp);
         return Result.success();
     }
+    @GetMapping("list")
+    public Result list(){
+        log.info("查询所有员工的信息");
+        return Result.success(empservice.list());
+    }
 }

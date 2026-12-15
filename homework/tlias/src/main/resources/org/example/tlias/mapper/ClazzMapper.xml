@@ -7,7 +7,39 @@
     <insert id="add">
         INSERT INTO clazz(name, room, begin_date, end_date, master_id, subject, create_time, update_time) VALUES(#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime})
     </insert>
+    <update id="update">
+        UPDATE clazz
+        <set>
+            name=#{name},
+            room=#{room},
+            begin_date=#{beginDate},
+            end_date=#{endDate},
+            master_id=#{masterId},
+            <if test="subject!=null">
+                subject=#{subject},
+            </if>
+        </set>
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM clazz WHERE id=#{id}
+    </delete>
     <select id="list" resultType="org.example.tlias.pojo.Clazz">
         SELECT * FROM clazz
+    </select>
+    <select id="conditionList" resultType="org.example.tlias.pojo.Clazz">
+        SELECT *
+        FROM clazz
+        <where>
+            <if test="name!=null and name!=''">
+                name LIKE CONCAT('%',#{name},'%')
+            </if>
+            <if test="begin!=null and end!=null">
+                AND end_date between #{begin} and #{end}
+            </if>
+        </where>
+    </select>
+    <select id="getById" resultType="org.example.tlias.pojo.Clazz">
+        SELECT * FROM clazz WHERE id = #{id}
     </select>
 </mapper>

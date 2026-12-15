@@ -32,8 +32,6 @@ public class EmpServiceImpl implements EmpService {
         pageresult.setRows(page.getResult());
         return pageresult;
     }
-
-
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void add(Emp emp) {
@@ -54,5 +52,10 @@ public class EmpServiceImpl implements EmpService {
             EmpLog empLog = new EmpLog(null, LocalDateTime.now(), emp.toString());
             emplogservice.insertLog(empLog);
         }
+    }
+
+    @Override
+    public List<Emp> list() {
+        return empmapper.findAll();
     }
 }

@@ -6,9 +6,12 @@ import org.example.tlias.pojo.PageResult;
 import org.example.tlias.pojo.Result;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface EmpService {
     PageResult<Emp> page(EmpQueryParam param);
 
     void add(Emp emp);
+
+    List<Emp> list();
 }

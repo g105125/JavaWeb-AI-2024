@@ -28,4 +28,7 @@
         </where>
         ORDER BY emp.update_time DESC
     </select>
+    <select id="findAll" resultType="org.example.tlias.pojo.Emp">
+        SELECT * FROM emp
+    </select>
 </mapper>

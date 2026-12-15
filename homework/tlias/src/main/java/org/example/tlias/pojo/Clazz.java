@@ -20,4 +20,5 @@ public class Clazz {
     Integer subject;
     LocalDateTime createTime;
     LocalDateTime updateTime;
+    String status;
 }
