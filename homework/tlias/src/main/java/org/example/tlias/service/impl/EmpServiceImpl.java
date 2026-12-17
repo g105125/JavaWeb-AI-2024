@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -69,5 +70,19 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public Emp getInfo(Integer id) {
         return empmapper.getById(id);
+    }
+    @Transactional
+    @Override
+    public void update(Emp emp) {
+        emp.setUpdateTime(LocalDateTime.now());
+        empmapper.update(emp);
+        ArrayList<Integer> tList=new ArrayList<>();
+        tList.add(emp.getId());
+        empexprmapper.delete(tList);
+        List<EmpExpr> ees=emp.getExprList();
+        ees.forEach(ee->{
+            ee.setEmpId(emp.getId());
+        });
+        empexprmapper.insertBatch(ees);
     }
 }

@@ -19,4 +19,6 @@ public interface EmpMapper {
     void delete(List<Integer> idList);
 
     Emp getById(Integer id);
+
+    void update(Emp emp);
 }

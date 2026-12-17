@@ -47,4 +47,10 @@ public class EmpController {
         log.info("获取id为{}的员工的信息",id);
         return Result.success(empservice.getInfo(id));
     }
+    @PutMapping()
+    public Result update(@RequestBody Emp emp){
+        log.info("修改员工信息{}",emp);
+        empservice.update(emp);
+        return Result.success();
+    }
 }

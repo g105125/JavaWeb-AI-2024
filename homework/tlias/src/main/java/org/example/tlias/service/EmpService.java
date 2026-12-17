@@ -18,4 +18,6 @@ public interface EmpService {
     void delete(List<Integer> idList);
 
     Emp getInfo(Integer id);
+
+    void update(Emp emp);
 }
