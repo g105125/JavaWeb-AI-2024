@@ -14,4 +14,8 @@ public interface EmpService {
     void add(Emp emp);
 
     List<Emp> list();
+
+    void delete(List<Integer> idList);
+
+    Emp getInfo(Integer id);
 }

@@ -15,4 +15,8 @@ public interface EmpMapper {
     void insert(Emp emp);
 
     List<Emp> findAll();
+
+    void delete(List<Integer> idList);
+
+    Emp getById(Integer id);
 }

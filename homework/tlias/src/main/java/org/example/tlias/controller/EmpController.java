@@ -1,6 +1,7 @@
 package org.example.tlias.controller;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Delete;
 import org.example.tlias.pojo.Emp;
 import org.example.tlias.pojo.EmpQueryParam;
 import org.example.tlias.pojo.Result;
@@ -10,6 +11,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Slf4j
 @RestController
@@ -33,5 +35,16 @@ public class EmpController {
     public Result list(){
         log.info("查询所有员工的信息");
         return Result.success(empservice.list());
+    }
+    @DeleteMapping()
+    public Result delete(@RequestParam List<Integer> ids){
+        log.info("批量删除员工，id分别为：{}",ids);
+        empservice.delete(ids);
+        return Result.success();
+    }
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id){
+        log.info("获取id为{}的员工的信息",id);
+        return Result.success(empservice.getInfo(id));
     }
 }

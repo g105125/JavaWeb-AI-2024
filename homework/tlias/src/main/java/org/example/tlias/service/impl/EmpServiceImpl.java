@@ -58,4 +58,16 @@ public class EmpServiceImpl implements EmpService {
     public List<Emp> list() {
         return empmapper.findAll();
     }
+
+    @Override
+    @Transactional
+    public void delete(List<Integer> idList) {
+        empmapper.delete(idList);
+        empexprmapper.delete(idList);
+    }
+
+    @Override
+    public Emp getInfo(Integer id) {
+        return empmapper.getById(id);
+    }
 }
