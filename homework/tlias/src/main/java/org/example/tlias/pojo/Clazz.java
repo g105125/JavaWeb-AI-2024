@@ -17,7 +17,8 @@ public class Clazz {
     LocalDate beginDate;
     LocalDate endDate;
     Integer masterId;
-    Integer subject;
+    String masterName;
+    String subject;
     LocalDateTime createTime;
     LocalDateTime updateTime;
     String status;

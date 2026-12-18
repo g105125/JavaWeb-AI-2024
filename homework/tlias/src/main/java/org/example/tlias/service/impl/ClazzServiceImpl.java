@@ -38,23 +38,7 @@ public class ClazzServiceImpl implements ClazzService {
         PageHelper.startPage(param.getPageNum(),param.getPageSize());
         Page<Clazz> page= (Page<Clazz>) clazzmapper.conditionList(param);
         pageresult.setTotal(page.getTotal());
-        LocalDate nowDate= LocalDate.now();
         List<Clazz>clazzs=page.getResult();
-        clazzs.forEach(
-                clazz->{
-                    String status="";
-                    if(nowDate.isBefore(clazz.getBeginDate())){
-                        status="未开班";
-                    }
-                    else if(nowDate.isAfter(clazz.getEndDate())){
-                        status="已结课";
-                    }
-                    else{
-                        status="已开班";
-                    }
-                    clazz.setStatus(status);
-                }
-        );
         pageresult.setRows(clazzs);
         return pageresult;
     }

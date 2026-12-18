@@ -28,8 +28,16 @@
         SELECT * FROM clazz
     </select>
     <select id="conditionList" resultType="org.example.tlias.pojo.Clazz">
-        SELECT *
-        FROM clazz
+        SELECT c.id,c.name,c.room,c.begin_date,c.end_date,c.master_id,e.name master_name,c.create_time,c.update_time,
+        (
+        <![CDATA[
+    case when curdate() < c.begin_date then '未开班'
+    when curdate() > c.end_date then '已结课'
+    else '已开课'
+    end
+    ]]>
+        ) as status
+        FROM clazz c LEFT JOIN emp e ON c.master_id=e.id
         <where>
             <if test="name!=null and name!=''">
                 name LIKE CONCAT('%',#{name},'%')
