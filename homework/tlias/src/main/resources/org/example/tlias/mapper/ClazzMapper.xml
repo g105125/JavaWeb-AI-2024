@@ -50,4 +50,10 @@
     <select id="getById" resultType="org.example.tlias.pojo.Clazz">
         SELECT * FROM clazz WHERE id = #{id}
     </select>
+    <select id="getStudentCountData" resultType="java.util.Map">
+        SELECT clazz.name clazz_name, COUNT(student.id) student_count
+        FROM clazz LEFT JOIN student ON student.clazz_id=clazz.id
+        GROUP BY clazz.id
+    </select>
+
 </mapper>

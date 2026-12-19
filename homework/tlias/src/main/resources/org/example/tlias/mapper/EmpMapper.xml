@@ -102,4 +102,9 @@
         from emp group by gender
         order by value
     </select>
+    <select id="countByDeptId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM emp
+        WHERE dept_id=#{id}
+    </select>
 </mapper>

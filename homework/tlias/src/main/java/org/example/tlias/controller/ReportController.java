@@ -24,4 +24,14 @@ public class ReportController {
         log.info("查询性别员工人数统计信息");
         return Result.success(reportService.getGenderData());
     }
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData(){
+        log.info("查询各班级学生人数统计情况");
+        return Result.success(reportService.getStudentCountData());
+    }
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegreeData(){
+        log.info("查询各学历学员人数统计情况");
+        return Result.success(reportService.getStudentDegreeData());
+    }
 }

@@ -2,7 +2,9 @@ package org.example.tlias.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import org.example.tlias.exception.BusinessException;
 import org.example.tlias.mapper.ClazzMapper;
+import org.example.tlias.mapper.StudentMapper;
 import org.example.tlias.pojo.Clazz;
 import org.example.tlias.pojo.ClazzQueryParam;
 import org.example.tlias.pojo.Emp;
@@ -18,6 +20,8 @@ import java.util.List;
 
 @Service
 public class ClazzServiceImpl implements ClazzService {
+    @Autowired
+    StudentMapper studentMapper;
     @Autowired
     ClazzMapper clazzmapper;
     @Override
@@ -45,6 +49,9 @@ public class ClazzServiceImpl implements ClazzService {
 
     @Override
     public void deleteById(Integer id) {
+        if(studentMapper.countByClazzId(id)>0){
+            throw new BusinessException("班级下有学员，不能直接删除~");
+        }
         clazzmapper.deleteById(id);
     }
 
@@ -58,6 +65,7 @@ public class ClazzServiceImpl implements ClazzService {
         clazz.setUpdateTime(LocalDateTime.now());
         clazzmapper.update(clazz);
     }
+
 
 
 }

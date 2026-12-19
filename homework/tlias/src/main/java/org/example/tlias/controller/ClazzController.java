@@ -42,4 +42,9 @@ public class ClazzController {
         clazzservice.update(clazz);
         return Result.success();
     }
+    @GetMapping("/list")
+    public Result findAll(){
+        log.info("查询所有班级");
+        return Result.success(clazzservice.list());
+    }
 }

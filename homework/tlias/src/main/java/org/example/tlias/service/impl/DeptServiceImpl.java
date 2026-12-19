@@ -1,6 +1,9 @@
 package org.example.tlias.service.impl;
 
+import org.example.tlias.exception.BusinessException;
 import org.example.tlias.mapper.DeptMapper;
+import org.example.tlias.mapper.EmpMapper;
+import org.example.tlias.mapper.StudentMapper;
 import org.example.tlias.pojo.Dept;
 import org.example.tlias.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +16,9 @@ import java.util.List;
 public class DeptServiceImpl implements DeptService {
     @Autowired
     private DeptMapper deptmapper;
+    @Autowired
+    private EmpMapper empMapper;
+
     @Override
     public List<Dept> list() {
         List<Dept> depts=deptmapper.findAll();
@@ -21,6 +27,9 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public void deleteById(Integer id) {
+        if(empMapper.countByDeptId(id)!=0){
+            throw new BusinessException("对不起，当前部门下有员工，不能直接删除！");
+        }
         deptmapper.deleteById(id);
     }
 

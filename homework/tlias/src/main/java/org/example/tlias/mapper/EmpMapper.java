@@ -26,4 +26,6 @@ public interface EmpMapper {
     List<Map<String,Object>> countEmpJobData();
 
     List<Map<String,Long>> countEmpGenderData();
+
+    int countByDeptId(Integer id);
 }

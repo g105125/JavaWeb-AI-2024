@@ -19,4 +19,9 @@ public class GlobalExceptionHandler {
         log.error("DuplicateKeyException异常,提示信息{}",e.getMessage());
         return Result.error(e.getMessage().substring(e.getMessage().indexOf("Duplicate entry")).split(" ")[2]+"重复");
     }
+    @ExceptionHandler
+    public Result BusinessExceptionHandler(BusinessException e){
+        log.error("BusinessException:{}",e.getMessage());
+        return Result.error(e.getMessage());
+    }
 }
