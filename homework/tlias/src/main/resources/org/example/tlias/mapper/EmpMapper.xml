@@ -107,4 +107,10 @@
         FROM emp
         WHERE dept_id=#{id}
     </select>
+    <select id="selectByUsernameAndPassword" resultType="org.example.tlias.pojo.Emp">
+        SELECT *
+        FROM emp
+        WHERE username=#{username}
+        AND password=#{password}
+    </select>
 </mapper>

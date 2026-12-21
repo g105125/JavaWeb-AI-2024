@@ -28,4 +28,6 @@ public interface EmpMapper {
     List<Map<String,Long>> countEmpGenderData();
 
     int countByDeptId(Integer id);
+
+    Emp selectByUsernameAndPassword(Emp emp);
 }
