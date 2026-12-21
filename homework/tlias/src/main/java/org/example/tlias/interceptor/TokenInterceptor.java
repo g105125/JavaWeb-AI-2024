@@ -13,10 +13,6 @@ public class TokenInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String uri=request.getRequestURI();
-        if(uri.contains("/login")){
-            log.info("登录请求，放行");
-            return true;
-        }
         String token=request.getHeader("token");
         if(token==null||token.isEmpty()){
             log.error("token为空,返回401");
