@@ -1,6 +1,7 @@
 package org.example.tlias.controller;
 
 import lombok.extern.slf4j.Slf4j;
+import org.example.tlias.anno.OperateLogAnno;
 import org.example.tlias.pojo.Clazz;
 import org.example.tlias.pojo.ClazzQueryParam;
 import org.example.tlias.pojo.EmpQueryParam;
@@ -16,6 +17,7 @@ public class ClazzController {
     ClazzService clazzservice;
 
     @PostMapping
+    @OperateLogAnno
     public Result add(@RequestBody Clazz clazz){
         clazzservice.add(clazz);
         return Result.success();
@@ -26,6 +28,7 @@ public class ClazzController {
         return Result.success(clazzservice.page(param));
     }
     @DeleteMapping("/{id}")
+    @OperateLogAnno
     public Result deleteById(@PathVariable Integer id){
         log.info("根据id删除班级，id：{}",id);
         clazzservice.deleteById(id);
@@ -37,6 +40,7 @@ public class ClazzController {
         return Result.success(clazzservice.getById(id));
     }
     @PutMapping
+    @OperateLogAnno
     public Result update(@RequestBody Clazz clazz){
         log.info("更新班级信息,{}",clazz);
         clazzservice.update(clazz);

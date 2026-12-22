@@ -1,16 +1,19 @@
 package org.example.tlias.filter;
 
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.example.tlias.utils.CurrentHolder;
 import org.example.tlias.utils.JwtUtils;
 
 import java.io.IOException;
 
 @Slf4j
-//@WebFilter(urlPatterns = "/*")
+@WebFilter(urlPatterns = "/*")
 public class TokenFilter implements Filter {
     @Override
     public void doFilter(ServletRequest Request, ServletResponse Response, FilterChain chain) throws IOException, ServletException {
@@ -29,7 +32,8 @@ public class TokenFilter implements Filter {
             return;
         }
         try{
-            JwtUtils.parseJwt(token);
+            Claims claims=JwtUtils.parseJwt(token);
+            CurrentHolder.setCurrentId(((Number)claims.get("id")).intValue());
         }
         catch(Exception e){
             log.error("token非法,返回401");

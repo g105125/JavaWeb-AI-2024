@@ -12,6 +12,6 @@ public class InterceptorConfigurer implements WebMvcConfigurer {
     HandlerInterceptor interceptor;
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(interceptor).addPathPatterns("/**").excludePathPatterns("/login");
+        //registry.addInterceptor(interceptor).addPathPatterns("/**").excludePathPatterns("/login");
     }
 }

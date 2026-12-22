@@ -21,8 +21,8 @@ public class LoginServiceImpl implements LoginService {
         LoginInfo loginInfo=null;
         if(emp2!=null){
             Map<String,Object> claims=new HashMap<>();
-            claims.put("id",emp.getId());
-            claims.put("username",emp.getUsername());
+            claims.put("id",emp2.getId());
+            claims.put("username",emp2.getUsername());
             loginInfo=new LoginInfo(emp2.getId(),emp2.getUsername(),emp2.getName(), JwtUtils.generateJwt(claims));
         }
         return loginInfo;

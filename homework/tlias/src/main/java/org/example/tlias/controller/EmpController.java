@@ -2,6 +2,7 @@ package org.example.tlias.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.annotations.Delete;
+import org.example.tlias.anno.OperateLogAnno;
 import org.example.tlias.pojo.Emp;
 import org.example.tlias.pojo.EmpQueryParam;
 import org.example.tlias.pojo.Result;
@@ -26,6 +27,7 @@ public class EmpController {
         return Result.success(empservice.page(param));
     }
     @PostMapping
+    @OperateLogAnno
     public Result add(@RequestBody Emp emp){
         empservice.add(emp);
         log.info("添加新员工{}",emp);
@@ -37,6 +39,7 @@ public class EmpController {
         return Result.success(empservice.list());
     }
     @DeleteMapping()
+    @OperateLogAnno
     public Result delete(@RequestParam List<Integer> ids){
         log.info("批量删除员工，id分别为：{}",ids);
         empservice.delete(ids);
@@ -48,6 +51,7 @@ public class EmpController {
         return Result.success(empservice.getInfo(id));
     }
     @PutMapping()
+    @OperateLogAnno
     public Result update(@RequestBody Emp emp){
         log.info("修改员工信息{}",emp);
         empservice.update(emp);
