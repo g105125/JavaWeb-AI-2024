@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.example.tlias.mapper.EmpLoginLogmapper;
 import org.example.tlias.mapper.OperateLogMapper;
 import org.example.tlias.pojo.*;
 import org.example.tlias.utils.CurrentHolder;
@@ -13,12 +14,15 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
-@Slf4j
 @Aspect
 @Component
+@Slf4j
 public class LogAop {
     @Autowired
     OperateLogMapper operateLogMapper;
+    @Autowired
+    private EmpLoginLogmapper empLoginLogMapper;
+
     @Around("execution(* org.example.tlias.controller.LoginController.login(..))")
     public Object loginLogAround(ProceedingJoinPoint pjp) throws Throwable {
         LocalDateTime loginTime=LocalDateTime.now();
@@ -33,9 +37,10 @@ public class LogAop {
         empLoginLog.setIsSuccess(result.getCode());
         empLoginLog.setUsername(emp.getUsername());
         empLoginLog.setPassword(emp.getPassword());
-        empLoginLog.setJwt(((LoginInfo)result.getData()).getToken());
+        if(empLoginLog.getIsSuccess()==1) empLoginLog.setJwt(((LoginInfo)result.getData()).getToken());
+        empLoginLogMapper.insert(empLoginLog);
+        return result;
         }
-    }
     @Around("@annotation(org.example.tlias.anno.OperateLogAnno)")
     public Object around(ProceedingJoinPoint pjp) throws Throwable {
         Long beginTime=System.currentTimeMillis();
