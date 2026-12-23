@@ -5,22 +5,37 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.example.tlias.mapper.OperateLogMapper;
-import org.example.tlias.pojo.OperateLog;
+import org.example.tlias.pojo.*;
 import org.example.tlias.utils.CurrentHolder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
 @Slf4j
 @Aspect
 @Component
-public class OperateLogAop {
+public class LogAop {
     @Autowired
     OperateLogMapper operateLogMapper;
-
+    @Around("execution(* org.example.tlias.controller.LoginController.login(..))")
+    public Object loginLogAround(ProceedingJoinPoint pjp) throws Throwable {
+        LocalDateTime loginTime=LocalDateTime.now();
+        Long beginTime=System.currentTimeMillis();
+        Result result=(Result)pjp.proceed();
+        Long endTime=System.currentTimeMillis();
+        Object[]params=pjp.getArgs();
+        Emp emp=(Emp)params[0];
+        EmpLoginLog empLoginLog=new EmpLoginLog();
+        empLoginLog.setLoginTime(loginTime);
+        empLoginLog.setCostTime(endTime-beginTime);
+        empLoginLog.setIsSuccess(result.getCode());
+        empLoginLog.setUsername(emp.getUsername());
+        empLoginLog.setPassword(emp.getPassword());
+        empLoginLog.setJwt(((LoginInfo)result.getData()).getToken());
+        }
+    }
     @Around("@annotation(org.example.tlias.anno.OperateLogAnno)")
     public Object around(ProceedingJoinPoint pjp) throws Throwable {
         Long beginTime=System.currentTimeMillis();
@@ -37,7 +52,7 @@ public class OperateLogAop {
         String methodName=pjp.getSignature().getName();
         String methodParams= Arrays.toString(pjp.getArgs());
         String returnValue=result.toString();
-        OperateLog operateLog=new OperateLog(null,operateEmpId,operateTime,className,methodName,methodParams,returnValue,costTime);
+        OperateLog operateLog=new OperateLog(null,operateEmpId,operateTime,className,methodName,methodParams,returnValue,costTime,null);
         operateLogMapper.insert(operateLog);
         log.info("记录操作日志：{}",operateLog);
         CurrentHolder.remove();
