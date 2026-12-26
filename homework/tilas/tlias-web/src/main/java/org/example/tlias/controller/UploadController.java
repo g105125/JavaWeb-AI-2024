@@ -1,8 +1,8 @@
 package org.example.tlias.controller;
 
+import com.aliyun.oss.AliyunOSSOperator;
 import lombok.extern.slf4j.Slf4j;
 import org.example.tlias.pojo.Result;
-import org.example.tlias.utils.AliyunOSSOperator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;

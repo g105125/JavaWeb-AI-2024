@@ -1,4 +1,4 @@
-package org.example.tlias.utils;
+package com.aliyun.oss;
 
 import com.aliyun.sdk.service.oss2.OSSClient;
 import com.aliyun.sdk.service.oss2.OSSClientBuilder;
@@ -13,10 +13,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-@Component
 public class AliyunOSSOperator {
-
-    @Autowired
+    public AliyunOSSOperator(AliyunOSSProperties aoproperties){
+        this.aoproperties=aoproperties;
+    }
     AliyunOSSProperties aoproperties;
     public String upload(byte[] content, String originalFilename) throws Exception {
         // 从环境变量读取密钥
