@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: tlias
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/tlias
+    username: root
+    password: 123456gg
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 500MB
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+aliyun:
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    bucketName: javaweb-ai-2024
+    region: cn-beijing

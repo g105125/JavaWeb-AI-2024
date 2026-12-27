@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须对应Java Mapper接口全类名 -->
+<mapper namespace="org.example.tlias.mapper.StudentMapper">
+    <insert id="add">
+        INSERT INTO student(name, no, gender, phone, id_card, is_college, address, degree, graduation_date, clazz_id, create_time, update_time)
+        VALUES (#{name},#{no},#{gender},#{phone},#{idCard},#{isCollege},#{address},#{degree},#{graduationDate},#{clazzId},#{createTime},#{updateTime})
+    </insert>
+    <update id="update">
+        UPDATE student
+        SET no=#{no},
+        name=#{name},
+        gender=#{gender},
+        phone=#{phone},
+        update_time=#{updateTime},
+        degree=#{degree},
+        id_card=#{idCard},
+        is_college=#{isCollege},
+        address=#{address},
+        graduation_date=#{graduationDate},
+        violation_count=#{violationCount},
+        violation_score=#{violationScore},
+        clazz_id=#{clazzId}
+        WHERE id=#{id}
+    </update>
+    <update id="updateViolation">
+        UPDATE student
+        SET violation_count=violation_count+1,
+            violation_score=violation_score+#{score}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM student WHERE id in <foreach collection="ids" item="id" separator="," open="(" close=")">#{id}</foreach>
+    </delete>
+
+    <select id="countByClazzId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM student
+        WHERE clazz_id=#{id}
+    </select>
+    <select id="conditionList" resultType="org.example.tlias.pojo.Student">
+        SELECT *
+        FROM student
+        <where>
+            <if test="degree!=null and degree!=''">
+                degree=#{degree}
+            </if>
+            <if test="clazzId!=null">
+                AND clazz_id=#{clazzId}
+            </if>
+            <if test="name!=null and name!=''">
+                AND name LIKE CONCAT('%',#{name},'%')
+            </if>
+        </where>
+    </select>
+    <select id="findById" resultType="org.example.tlias.pojo.Student">
+        SELECT *
+        FROM student
+        WHERE id=#{id}
+    </select>
+    <select id="getDegreeData" resultType="java.util.Map">
+        SELECT (case degree when 1 then '初中'
+            when 2 then '高中'
+            when 3 then '大专'
+            when 4 then '本科'
+            when 5 then '硕士'
+            when 6 then '博士'
+            end) name,COUNT(id) value
+
+        FROM student
+        GROUP BY degree
+        ORDER BY value;
+    </select>
+</mapper>

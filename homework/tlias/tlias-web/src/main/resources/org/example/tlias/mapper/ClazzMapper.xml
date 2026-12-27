@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须对应Java Mapper接口全类名 -->
+<mapper namespace="org.example.tlias.mapper.ClazzMapper">
+    <insert id="add">
+        INSERT INTO clazz(name, room, begin_date, end_date, master_id, subject, create_time, update_time) VALUES(#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime})
+    </insert>
+    <update id="update">
+        UPDATE clazz
+        <set>
+            name=#{name},
+            room=#{room},
+            begin_date=#{beginDate},
+            end_date=#{endDate},
+            master_id=#{masterId},
+            <if test="subject!=null">
+                subject=#{subject},
+            </if>
+        </set>
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM clazz WHERE id=#{id}
+    </delete>
+    <select id="list" resultType="org.example.tlias.pojo.Clazz">
+        SELECT * FROM clazz
+    </select>
+    <select id="conditionList" resultType="org.example.tlias.pojo.Clazz">
+        SELECT c.id,c.name,c.room,c.begin_date,c.end_date,c.master_id,e.name master_name,c.create_time,c.update_time,
+        (
+        <![CDATA[
+    case when curdate() < c.begin_date then '未开班'
+    when curdate() > c.end_date then '已结课'
+    else '已开课'
+    end
+    ]]>
+        ) as status
+        FROM clazz c LEFT JOIN emp e ON c.master_id=e.id
+        <where>
+            <if test="name!=null and name!=''">
+                name LIKE CONCAT('%',#{name},'%')
+            </if>
+            <if test="begin!=null and end!=null">
+                AND end_date between #{begin} and #{end}
+            </if>
+        </where>
+    </select>
+    <select id="getById" resultType="org.example.tlias.pojo.Clazz">
+        SELECT * FROM clazz WHERE id = #{id}
+    </select>
+    <select id="getStudentCountData" resultType="java.util.Map">
+        SELECT clazz.name clazz_name, COUNT(student.id) student_count
+        FROM clazz LEFT JOIN student ON student.clazz_id=clazz.id
+        GROUP BY clazz.id
+    </select>
+
+</mapper>
